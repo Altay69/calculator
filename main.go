@@ -1,43 +1,79 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"math"
+)
 
 func main() {
-	// 1 zadaniye
+	// Задание 1
 
-	var age = 23
-	fmt.Println(age)
-	age = age + 1
-	fmt.Println("Age", age)
+	bannerWidth := 12
+	bannerHeight := 8
+	bannerArea := bannerWidth * bannerHeight
+	fmt.Println(bannerArea)
+	halfBannerArea := bannerArea / 2
+	fmt.Println(halfBannerArea)
+	bannerBorderLength := (bannerWidth + bannerHeight) * 2
+	fmt.Println(bannerBorderLength)
 
-	// 2 zadaniye
+	// Задание 2
 
-	var height = 165
-	fmt.Println(height)
-	var height_in_meters = 1.65
-	fmt.Println(height_in_meters)
+	boxCount := 29
+	courier := 5
+	leftoverBoxes := (boxCount % courier)
+	fmt.Println(leftoverBoxes)
 
-	// 3 zadaniye
-	var isStudent = true
-	fmt.Println(isStudent)
+	// Задание 3
 
-	// 4 zadaniye
+	tempMorning := 15.0
+	tempAfternoon := 28.4
+	tempEvening := 22.1
+	totalTemp := tempMorning + tempAfternoon + tempEvening
+	fmt.Println(totalTemp)
+	averageTemp := totalTemp / 3
+	fmt.Println(averageTemp)
 
-	var temperature = 14
-	fmt.Println(temperature)
-	fmt.Println("Погода теплая")
+	// Задание 4
 
-	// 5 zadaniye
+	var knownWords = 47
+	var wordsGoal = 120
+	var progressPercent = (wordsGoal % knownWords)
+	fmt.Println(progressPercent)
 
-	var favoriteQuote string
-	favoriteQuote = "Лень убьет твою мечту"
-	fmt.Println(favoriteQuote)
+	// Задание 5
 
-	// 6 zadaniye
-	var PI = 3.14
-	fmt.Println(PI)
-	//PI = "3.1415"
-	//fmt.Println(PI)
-	//При создании переменной ей был присвоен float64
+	var coins = 0
+	fmt.Println(coins)
+	coins += 500
+	fmt.Println(coins)
+	coins += 1200
+	fmt.Println(coins)
+	coins /= 2
+	fmt.Println(coins)
+	coins *= 2
+	fmt.Println(coins)
+	coins -= 300
+	fmt.Println(coins)
+
+	// Задание 6
+	var participants = 42
+	var groupCount = 8
+	var participantsPerGroup = (participants / groupCount)
+	fmt.Println(participantsPerGroup)
+
+	// Задание 7
+	fmt.Println(20 - 4*3)
+	fmt.Println((20 - 4) * 3)
+
+	// Задание 8
+
+	var squareValue = 81
+	result := math.Sqrt(float64(squareValue))
+	fmt.Println(result)
+	multiplier := 5
+	exponent := 2
+	result1 := math.Pow(float64(multiplier), float64(exponent))
+	fmt.Println(result1)
 
 }
