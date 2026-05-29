@@ -2,78 +2,38 @@ package main
 
 import (
 	"fmt"
-	"math"
 )
 
 func main() {
-	// Задание 1
 
-	bannerWidth := 12
-	bannerHeight := 8
-	bannerArea := bannerWidth * bannerHeight
-	fmt.Println(bannerArea)
-	halfBannerArea := bannerArea / 2
-	fmt.Println(halfBannerArea)
-	bannerBorderLength := (bannerWidth + bannerHeight) * 2
-	fmt.Println(bannerBorderLength)
+	const BaseRate = 5.50
+	const TaxRate = 0.12
+	const DistanceRate = 2.0
+	const FragileFee = 0.2
 
-	// Задание 2
+	var name string
+	var weight float64
+	var distance float64
+	var fragileCount int
 
-	boxCount := 29
-	courier := 5
-	leftoverBoxes := (boxCount % courier)
-	fmt.Println(leftoverBoxes)
+	fmt.Print("Введите ваше имя: ")
+	fmt.Scan(&name)
 
-	// Задание 3
+	fmt.Print("Напишите вес груза: ")
+	fmt.Scan(&weight)
 
-	tempMorning := 15.0
-	tempAfternoon := 28.4
-	tempEvening := 22.1
-	totalTemp := tempMorning + tempAfternoon + tempEvening
-	fmt.Println(totalTemp)
-	averageTemp := totalTemp / 3
-	fmt.Println(averageTemp)
+	fmt.Print("Сколько км до точки ?: ")
+	fmt.Scan(&distance)
 
-	// Задание 4
+	fmt.Print("Количество хрупкости вещей?: ")
+	fmt.Scan(&fragileCount)
 
-	var knownWords = 47
-	var wordsGoal = 120
-	var progressPercent = (wordsGoal % knownWords)
-	fmt.Println(progressPercent)
+	baseCost := (weight*BaseRate)*(1+FragileFee*float64(fragileCount)) + (distance * DistanceRate)
 
-	// Задание 5
+	result := baseCost * (1 + TaxRate)
 
-	var coins = 0
-	fmt.Println(coins)
-	coins += 500
-	fmt.Println(coins)
-	coins += 1200
-	fmt.Println(coins)
-	coins /= 2
-	fmt.Println(coins)
-	coins *= 2
-	fmt.Println(coins)
-	coins -= 300
-	fmt.Println(coins)
-
-	// Задание 6
-	var participants = 42
-	var groupCount = 8
-	var participantsPerGroup = (participants / groupCount)
-	fmt.Println(participantsPerGroup)
-
-	// Задание 7
-	fmt.Println(20 - 4*3)
-	fmt.Println((20 - 4) * 3)
-
-	// Задание 8
-
-	var squareValue = 81
-	result := math.Sqrt(float64(squareValue))
-	fmt.Println(result)
-	multiplier := 5
-	exponent := 2
-	result1 := math.Pow(float64(multiplier), float64(exponent))
-	fmt.Println(result1)
+	fmt.Println("\n     Отчет о доставке ")
+	fmt.Printf("Отправитель: %s\n", name)
+	fmt.Printf("Итоговая сумма: %.2f\n", result)
 
 }
