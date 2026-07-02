@@ -5,35 +5,50 @@ import (
 )
 
 func main() {
+	// 1 Zadaniye
+	//5 == 5 true
+	fmt.Println(5 == 5)
+	//10 != 3 fasle
+	fmt.Println(10 != 3)
+	//7 > 12 false
+	fmt.Println(7 > 12)
+	//15 < 20 true
+	fmt.Println(15 < 20)
+	//8 >= 8 true
+	fmt.Println(8 >= 8)
+	//6 <= 4 false
+	fmt.Println(6 <= 4)
+	//(10 > 5) && (3 < 1) false
+	fmt.Println((10 > 5) && (3 < 1))
+	//(10 > 5) || (3 < 1) true
+	fmt.Println((10 > 5) || (3 < 1))
+	//!(5 == 5) false
+	fmt.Println(!(5 == 5))
+	//!(7 < 3) false
+	fmt.Println(!(7 < 3))
+	//true && false   false
+	fmt.Println(true && false)
+	//false || false  false
+	fmt.Println(false || false)
+	//true || false  true
+	fmt.Println(true || false)
+	//(4 + 6 == 10) && (9 > 2) true
+	fmt.Println((4+6 == 10) && (9 > 2))
+	//(12 / 3 == 4) || (8 < 5) true
+	fmt.Println((12/3 == 4) || (8 < 5))
 
-	const BaseRate = 5.50
-	const TaxRate = 0.12
-	const DistanceRate = 2.0
-	const FragileFee = 0.2
+	// 2 Zadaniye
 
-	var name string
-	var weight float64
-	var distance float64
-	var fragileCount int
+	age := 24
+	hasTicket := true
+	canEnter := age >= 18 && hasTicket
+	fmt.Println(canEnter)
 
-	fmt.Print("Введите ваше имя: ")
-	fmt.Scan(&name)
+	// 3 Zadaniye
 
-	fmt.Print("Напишите вес груза: ")
-	fmt.Scan(&weight)
+	isLoggedIn := false
+	isAdmin := true
+	hasAccess := (isLoggedIn && isAdmin) || (isLoggedIn && !isAdmin)
 
-	fmt.Print("Сколько км до точки ?: ")
-	fmt.Scan(&distance)
-
-	fmt.Print("Количество хрупкости вещей?: ")
-	fmt.Scan(&fragileCount)
-
-	baseCost := (weight*BaseRate)*(1+FragileFee*float64(fragileCount)) + (distance * DistanceRate)
-
-	result := baseCost * (1 + TaxRate)
-
-	fmt.Println("\n     Отчет о доставке ")
-	fmt.Printf("Отправитель: %s\n", name)
-	fmt.Printf("Итоговая сумма: %.2f\n", result)
-
+	fmt.Println(hasAccess)
 }
